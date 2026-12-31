@@ -1,0 +1,26 @@
+{
+  "name": "rxjs-fp-style",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Five levels of functional RxJS programming, with executable policies and subscription traces",
+  "repository": "github:hansschenker/rxjs-fp-style",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p test/tsconfig.json",
+    "test": "npm run build && npm run typecheck && node --test test/*.test.mjs && node tools/lab.mjs --check",
+    "demo": "npm run build && node examples/display.mjs",
+    "demo:workflows": "npm run build && node examples/workflows.mjs",
+    "generate": "npm run build && node tools/lab.mjs",
+    "compare:fp": "node examples/compare-fp.mjs"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
