@@ -14,7 +14,7 @@ Read the name to find the lifetime policy. Read the argument to find the capacit
 [Hans Schenker](https://github.com/hansschenker) · Author and teaching direction<br>
 [ChatGPT (OpenAI)](https://chatgpt.com/) · AI co-author · [Contributions and sources](CONTRIBUTORS.md)
 
-[Five levels](#five-levels-of-construction) · [Lessons from rxjs-fp](docs/from-rxjs-fp.md) · [Experiments](docs/experiments.md) · [Run locally](#run-locally)
+[Five levels](#five-levels-of-construction) · [TSDoc convention](CONTRIBUTING.md) · [Lessons from rxjs-fp](docs/from-rxjs-fp.md) · [Experiments](docs/experiments.md) · [Run locally](#run-locally)
 
 ## Intuition · One count, two warning lights
 
@@ -138,6 +138,12 @@ step(3, 3) // [3, []]
 Keep `map`, `scan`, `switchMap` and other familiar operators visible when they already say exactly what the reader needs. Add a name when it settles a repeated choice that matters to callers. Ask which test would fail if that choice changed. If the only answer is a spelling change, a new wrapper probably buys little.
 
 The same test applies to our own examples. `replayWhileObserved` exposes an otherwise hidden lifetime decision. `suppressUnchanged` is mainly a teaching aid for a team unfamiliar with `distinctUntilChanged`. A team fluent in RxJS can use the native spelling directly.
+
+## Read the behavior on hover
+
+In [station.ts](src/station.ts), hover over `replayWhileObserved` and `replayKeepConnected`. Both preserve the source type. The documentation tells you which connection survives when the last reader leaves and what a late reader will see.
+
+Follow the [functional RxJS TSDoc convention](CONTRIBUTING.md) for each new operator. Document the behavior on the exported name, the choices left to the caller and one short example. The [documentation test](test/tsdoc.test.mjs) checks the emitted declarations and type-checks the examples as part of `npm test`.
 
 ## Run locally
 

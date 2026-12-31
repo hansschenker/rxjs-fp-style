@@ -210,9 +210,23 @@ td code,td button,.order code,.dim,.status{font-size:11px}
 <script>
 'use strict'
 const traces = JSON.parse(document.getElementById('traces').textContent)
+/**
+ * Looks up a control or display field in the offline lab.
+ * @param id - Element identifier in the template.
+ * @returns The matching element or null if it is missing.
+ */
 const get = id => document.getElementById(id)
 const position = get('position')
+/**
+ * Reads the selected warning threshold.
+ * @returns The string key for the corresponding recorded trace.
+ */
 const selected = () => document.querySelector('input[name=threshold]:checked').value
+/**
+ * Formats a recorded command for both the timeline and the display.
+ * @param command - Field name and value from the selected frame.
+ * @returns A label such as `count(2)`.
+ */
 const label = command => command.kind + '(' + command.value + ')'
 const rows = traces[selected()].map((frame,index) => {
   const row = get('rows').insertRow()
@@ -229,6 +243,7 @@ const rows = traces[selected()].map((frame,index) => {
   row.onclick = () => show(index)
   return row
 })
+/** Refreshes all counts, warning lights and command lists for the selected threshold. */
 function fill() {
   traces[selected()].forEach((frame,index) => {
     const cells = rows[index].cells
@@ -258,6 +273,10 @@ function fill() {
     cells[4].replaceChildren(...codes)
   })
 }
+/**
+ * Synchronizes the display, timeline selection and navigation with one recorded frame.
+ * @param index - Zero-based position in the selected trace.
+ */
 function show(index) {
   const threshold = Number(selected())
   const frames = traces[threshold]

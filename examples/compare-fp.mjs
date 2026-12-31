@@ -18,10 +18,27 @@ equal(createRequire(import.meta.url)('rxjs/package.json').version, '7.8.2')
 const fp = await import(pathToFileURL(entry).href)
 const native = {
   map, pipe, take,
+  /**
+   * Wraps the scenario producer in a lazy RxJS source.
+   * @param producer - Sends values and returns the source teardown.
+   * @returns An Observable that runs the producer for each subscription.
+   */
   createObservable: producer => new Observable(producer),
+  /**
+   * Starts one native RxJS reading through the shared comparison interface.
+   * @param source - Pipeline under test.
+   * @param observer - Records values and terminal notifications.
+   * @returns The subscription whose closed state the scenario checks.
+   */
   subscribe: (source, observer) => source.subscribe(observer)
 }
 
+/**
+ * Checks that constructing the pipeline is lazy and two readers start fresh.
+ * @param api - Native adapter or functional implementation under test.
+ * @param scenario - Test name, take limit and optional input that triggers an error.
+ * @returns The ordered events observed during the first reading.
+ */
 function trace(api, { name, count, failAt }) {
   const events = []
   const source = api.createObservable(sink => {
@@ -50,6 +67,10 @@ function trace(api, { name, count, failAt }) {
   const output = transform(source)
   deepStrictEqual(events, [], name + ' must be lazy')
 
+  /**
+   * Subscribes once and checks that the synchronous pipeline closes.
+   * @returns Only the events added by this subscription.
+   */
   function read() {
     const start = events.length
     const subscription = api.subscribe(output, {

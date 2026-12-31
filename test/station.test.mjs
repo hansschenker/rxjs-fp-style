@@ -10,6 +10,11 @@ import {
   replayKeepConnected, replayWhileObserved, shareReplayBufferSize, shareReplayRefCount
 } from '../dist/replay.js'
 
+/**
+ * Isolates a virtual timeline and checks its scheduled expectations with strict equality.
+ * @param scenario - Defines the streams and expectations using the scheduler helpers.
+ * @returns The result of the scenario.
+ */
 const run = scenario => new TestScheduler(deepStrictEqual).run(scenario)
 const actions = { e: 'enter', l: 'leave', r: 'reset' }
 
@@ -72,6 +77,10 @@ test('4 · leading and trailing does not duplicate a lone value', () => {
 
 test('4 · a named accumulator agrees with an array model on 364 short histories', () => {
   let histories = 0
+  /**
+   * Compares the count stream with the array model and extends each history up to five actions.
+   * @param events - Ordered station actions under test.
+   */
   function check(events) {
     const actual = []
     of(...events).pipe(accumulateState(0), suppressUnchanged()).subscribe(n => actual.push(n))

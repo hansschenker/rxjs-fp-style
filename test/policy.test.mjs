@@ -8,7 +8,17 @@ import { stationState } from '../dist/station.js'
 import { replayWhileObserved } from '../dist/replay.js'
 import { recordDisplay } from '../examples/trace.mjs'
 
+/**
+ * Describes an expected count update.
+ * @param value - Number of people to display.
+ * @returns The expected count command.
+ */
 const count = value => ({ kind: 'count', value })
+/**
+ * Describes an expected warning update.
+ * @param value - Whether the light should be on.
+ * @returns The expected warning command.
+ */
 const light = value => ({ kind: 'warning', value })
 
 test('the display rule produces an ordered decision without opening a stream', () => {
@@ -24,6 +34,10 @@ test('the display rule produces an ordered decision without opening a stream', (
 test('each subscription starts fresh across 341 histories at each threshold', () => {
   for (const threshold of [2, 3]) {
     let tested = 0
+    /**
+     * Compares two independent readings with the screen model and extends each history up to four counts.
+     * @param history - Sequence of counts under test.
+     */
     function check(history) {
       // Independent model. Diff the fields of consecutive complete screens.
       const expected = []
